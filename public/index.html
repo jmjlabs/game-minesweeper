@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game-minesweeper | @jmjlabs Grid Deduction & Flood-Fill Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>game-minesweeper</h1>
+      </div>
+      <div class="controls">
+        <label class="control-group">
+          <span>Preset</span>
+          <select id="preset-select" aria-label="Difficulty Preset">
+            <option value="beginner">Beginner (9x9, 10)</option>
+            <option value="intermediate" selected>Intermediate (16x16, 40)</option>
+            <option value="expert">Expert (30x16, 99)</option>
+          </select>
+        </label>
+        <button id="flag-mode-btn" type="button" class="btn">Input: Reveal</button>
+        <button id="hint-btn" type="button" class="btn">Logical Hint</button>
+        <button id="sound-btn" type="button" class="btn">Audio: On</button>
+        <button id="reset-btn" type="button" class="btn btn-primary">New Board</button>
+      </div>
+    </header>
+
+    <section class="hud-strip">
+      <div>MINES LEFT: <strong id="mines-val">40</strong></div>
+      <div>STATUS: <strong id="status-val">READY</strong></div>
+      <div>ELAPSED: <strong id="timer-val">000s</strong></div>
+      <div>BEST: <strong id="best-val">--</strong></div>
+    </section>
+
+    <section class="stage-scroll">
+      <div class="stage-wrap">
+        <canvas id="minesweeper-canvas" width="512" height="512" aria-label="Minesweeper Grid"></canvas>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <div class="keyhints">
+        <span><strong>Left Click:</strong> Reveal / Chord Number</span>
+        <span><strong>Right Click:</strong> Toggle Flag</span>
+        <span><strong>H:</strong> Apply Logical Deduction</span>
+        <span><strong>R:</strong> Reset Board</span>
+      </div>
+      <div class="telemetry" id="telemetry">First-Click 3x3 Safe Guarantee Active</div>
+    </footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

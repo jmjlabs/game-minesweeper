@@ -1,0 +1,168 @@
+:root {
+  --bg-paper: #FAF9F6;
+  --ink-charcoal: #111312;
+  --ink-muted: #4A4F4D;
+  --border-subtle: #DCDAD3;
+  --emerald-deep: #1B634B;
+  --emerald-bright: #56C29C;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.layout {
+  width: 100%;
+  max-width: 1020px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.badge {
+  background-color: var(--ink-charcoal);
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+}
+
+.brand h1 {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+select,
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background-color: var(--bg-paper);
+  color: var(--ink-charcoal);
+  border: 1px solid var(--ink-charcoal);
+  padding: 0.36rem 0.62rem;
+  cursor: pointer;
+}
+
+.btn-active {
+  background-color: var(--ink-charcoal);
+  color: var(--emerald-bright);
+}
+
+.btn-primary {
+  background-color: var(--emerald-deep);
+  border-color: var(--emerald-deep);
+  color: var(--bg-paper);
+}
+
+.btn-primary:hover {
+  background-color: var(--ink-charcoal);
+  border-color: var(--ink-charcoal);
+}
+
+.hud-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.hud-strip strong {
+  color: var(--ink-charcoal);
+}
+
+.stage-scroll {
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.stage-wrap {
+  border: 2px solid var(--ink-charcoal);
+  background-color: var(--ink-charcoal);
+  line-height: 0;
+  display: inline-block;
+}
+
+canvas {
+  display: block;
+  cursor: pointer;
+  user-select: none;
+}
+
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.keyhints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+}
+
+.keyhints strong {
+  color: var(--ink-charcoal);
+}
+
+.telemetry {
+  color: var(--emerald-deep);
+  font-weight: 600;
+}
